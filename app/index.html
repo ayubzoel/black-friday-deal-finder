@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday Deal Finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5b942'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%231a1408'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand">Deal<em>Hound</em></h1>
+  <p class="tagline">Real Black Friday &amp; Cyber Monday deals, checked by hand on Black Friday itself — no fake discounts, no inflated "was" prices.</p>
+</header>
+
+<section class="hero" aria-label="Best deal today">
+  <div>
+    <p class="hero-label">Best cut today</p>
+    <h2 class="hero-name" id="hero-name">Loading best deal…</h2>
+    <span class="hero-store" id="hero-store"></span>
+  </div>
+  <div class="hero-price">
+    <strong id="hero-price"></strong>
+    <span class="hero-was" id="hero-was"></span>
+    <span class="hero-off" id="hero-off"></span>
+    <br>
+    <a class="hero-link" id="hero-link" href="#/">See why it is a real deal →</a>
+  </div>
+</section>
+
+<section class="stats" id="stats" aria-label="Finder statistics"></section>
+
+<main id="list-view">
+  <section class="controls" aria-label="Search and filters">
+    <input type="search" id="search" placeholder="Search deals, stores, categories…" aria-label="Search deals">
+    <div class="control-row">
+      <label for="store-filter">Store</label>
+      <select id="store-filter">
+        <option value="All">All stores</option>
+      </select>
+      <label for="discount-filter">Min. discount</label>
+      <select id="discount-filter">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+      <label for="sort-select">Sort by</label>
+      <select id="sort-select">
+        <option value="verdict">Best verdict first</option>
+        <option value="discount">Biggest discount</option>
+        <option value="saved">Most dollars saved</option>
+        <option value="price-low">Lowest price</option>
+        <option value="price-high">Highest price</option>
+      </select>
+    </div>
+    <div class="chip-row" id="category-row" aria-label="Filter by category"></div>
+  </section>
+
+  <p class="result-count" id="result-count">Loading deals…</p>
+  <div class="deal-grid" id="deal-grid"></div>
+</main>
+
+<main id="detail-view" hidden></main>
+
+<footer class="site-footer">
+  <h2>How these deals were checked</h2>
+  <p id="checked-line"></p>
+  <p>Every deal lists its store, its sale price, its usual price and the source where the price was read. The discount is computed from the two prices. The verdict on each deal is honest: "New low" means the lowest price reported for it, "Strong deal" a cut of 40% or more, "Good deal" a solid cut under that, and "Modest cut" a small discount that is not a bargain by itself. Prices change — always confirm at the store before you buy.</p>
+  <p>DealHound is an independent finder built for make.fun's Black Friday deal finder bounty. Store names belong to their owners; links go to the stores' own search pages for each product.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
